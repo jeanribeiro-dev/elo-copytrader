@@ -1,0 +1,12 @@
+Copyright (c) 2026 Jean C Ribeiro — All Rights Reserved.
+
+PROPRIETARY AND CONFIDENTIAL NOTICE
+
+This public repository contains solely architectural documentation, system design
+notes, data modeling descriptions, and engineering case studies for Elo CopyTrader
+(https://elocopytrader.com.br).
+
+The underlying application source code, binaries, cryptographic keys, and proprietary
+algorithms are strictly confidential, maintained in a separate private repository,
+and are NOT licensed for copying, redistribution, reverse engineering, or commercial
+use without explicit written authorization from the copyright holder.
