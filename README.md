@@ -98,6 +98,22 @@ flowchart LR
 
 ---
 
+## Compilação Nativa (`Nuitka` + `MSVC C/C++`) &amp; Proteção de Dados
+
+Para distribuir o software comercial no Windows sem expor código-fonte nem comprometer dados sensíveis dos operadores, o pipeline separa claramente **blindagem do binário** e **arquitetura Zero-Trust de dados**:
+
+- **Por que não PyInstaller:** Ferramentas de empacotamento tradicionais apenas comprimem bytecode Python (`.pyc`) dentro do executável, permitindo extração e descompilação quase triviais em segundos.
+- **Pipeline Nativo (`Python → C → Código de Máquina x64`):**
+  1. O **Nuitka** traduz os módulos Python diretamente para código **C** e aciona o compilador **Microsoft Visual C/C++ Build Tools (`MSVC cl 14.3`)** com cache incremental (`clcache`), compilando e linkando **712 arquivos C** diretamente no binário nativo `EloCopyTrader.exe` — sem distribuir `.py` nem `.pyc` soltos.
+  2. Logo após a linkagem, o build executa obrigatoriamente um *smoke test* no próprio executável compilado (`--package-check`) para garantir que todas as dependências nativas (`WebView2`, `cryptography`, `comtypes`, `tkinter`) carregam corretamente.
+  3. O **Inno Setup 6** empacota a distribuição final em `EloCopyTrader_Setup_v1.0.3.exe` com compressão `lzma2/ultra64` e encerramento/reinício controlado de instâncias durante atualizações.
+- **Proteção de Dados e Licenças (Zero-Trust):**
+  - No executável do cliente vai embutida **apenas a chave pública `Ed25519`** — a chave privada de assinatura nunca sai da VPS e não existe em nenhum arquivo enviado ao usuário.
+  - Toda comunicação cliente ↔ servidor ocorre exclusivamente via **HTTPS/TLS** (Caddy), e o Auto-Update valida o hash **SHA-256** do instalador antes da execução.
+  - O aplicativo **nunca solicita, lê ou armazena senhas do Profit ou da corretora**, atuando apenas sobre as sessões locais já autenticadas pelo próprio operador.
+
+---
+
 ## Evidências Verificadas em Produção
 
 | Indicador / Artefato | Valor Verificado | Escopo |
