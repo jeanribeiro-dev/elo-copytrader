@@ -132,7 +132,7 @@ Para distribuir o software comercial no Windows sem expor código-fonte nem comp
 Este repositório público está sendo estruturado de forma incremental para detalhar cada camada da engenharia do sistema:
 
 - [x] **Etapa 1 — Visão Geral, Arquitetura End-to-End & Site em Produção** (`README.md`)
-- [ ] **Etapa 2 — Pipeline de Tempo Real, Descoberta VCL/RTTI & Reconciliação de Ordens** (`docs/ARCHITECTURE.md`)
+- [x] **Etapa 2 — Pipeline de Tempo Real, Descoberta VCL/RTTI & Reconciliação de Ordens** ([docs/ARCHITECTURE.md](docs/ARCHITECTURE.md))
 - [ ] **Etapa 3 — Modelagem de Dados (`SQLite WAL`), Trilha de Auditoria & Estado Local** (`docs/DATA_MODEL.md`)
 - [ ] **Etapa 4 — Segurança, Assinatura `Ed25519`, Quotas & Blindagem Nativa Nuitka** (`docs/SECURITY_AND_CRYPTO.md`)
 - [ ] **Etapa 5 — Post-Mortems Reais de Produção (8 Problemas Diagnosticados e Resolvidos)** (`docs/POSTMORTEMS.md`)
