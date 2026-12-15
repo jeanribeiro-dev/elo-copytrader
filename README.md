@@ -7,7 +7,7 @@
 <p align="center">
   <a href="https://elocopytrader.com.br"><img src="https://img.shields.io/badge/Site%20em%20Produ%C3%A7%C3%A3o-elocopytrader.com.br-14B8A6?style=for-the-badge" alt="Site em Produção" /></a>
   <img src="https://img.shields.io/badge/Release%20Atual-v1.0.3-0F2138?style=for-the-badge" alt="Release v1.0.3" />
-  <img src="https://img.shields.io/badge/Testes%20Automatizados-63%20OK-22C55E?style=for-the-badge" alt="63 Testes Automatizados" />
+  <img src="https://img.shields.io/badge/Testes%20Automatizados-65%20OK-22C55E?style=for-the-badge" alt="65 Testes Automatizados" />
   <img src="https://img.shields.io/badge/Persist%C3%AAncia-SQLite%20WAL-3B82F6?style=for-the-badge" alt="SQLite WAL" />
   <img src="https://img.shields.io/badge/Seguran%C3%A7a-Ed25519%20%2B%20SHA--256-F59E0B?style=for-the-badge" alt="Ed25519 + SHA-256" />
   <img src="https://img.shields.io/badge/Empacotamento-Nuitka%20Native%20C-64748B?style=for-the-badge" alt="Nuitka Native C" />
@@ -121,7 +121,7 @@ Para distribuir o software comercial no Windows sem expor código-fonte nem comp
 | **Site & Landing Page** | Online (`HTTP 200`, TLS via Caddy, SEO + Open Graph) | `https://elocopytrader.com.br` |
 | **Versão Publicada Atual** | `v1.0.3` (`27.600.833` bytes, SHA-256 verificado no servidor e Auto-Update) | Windows 10/11 (Nuitka Native + Inno Setup 6) |
 | **Suíte de Testes Client** | `59 / 59` testes unitários passando (`test_prototype.py` + `test_engine.py`) | Descoberta, RTTI/VCL, vínculo de ordens, quotas, UI Web, confirmações |
-| **Suíte de Testes Server** | `4 / 4` testes passando (`test_server.py`) | Ciclo de vida de licenças, Ed25519, SQLite WAL, releases |
+| **Suíte de Testes Server** | `6 / 6` testes passando (`test_server.py`) | Licenças, Ed25519, SQLite WAL, releases, webhooks Asaas & rollback de cupom |
 | **Smoke Test Binário Nativo** | `--package-check` exit `0` após compilação C (`MSVC cl 14.3`) | Verificação pós-build automatizada |
 | **Medição Real de Latência VPS** | `189.0 ms` mín. · `208.3 ms` média · `237.9 ms` máx. (TCP RTT p/ Chicago) | Base quantitativa para arquitetura futura do Copy Remoto (Relay SP) |
 
@@ -133,7 +133,7 @@ Este repositório público está sendo estruturado de forma incremental para det
 
 - [x] **Etapa 1 — Visão Geral, Arquitetura End-to-End & Site em Produção** (`README.md`)
 - [x] **Etapa 2 — Pipeline de Tempo Real, Descoberta VCL/RTTI & Reconciliação de Ordens** ([docs/ARCHITECTURE.md](docs/ARCHITECTURE.md))
-- [ ] **Etapa 3 — Modelagem de Dados (`SQLite WAL`), Trilha de Auditoria & Estado Local** (`docs/DATA_MODEL.md`)
+- [x] **Etapa 3 — Modelagem de Dados (`SQLite WAL`), Trilha de Auditoria & Estado Local** ([docs/DATA_MODEL.md](docs/DATA_MODEL.md))
 - [ ] **Etapa 4 — Segurança, Assinatura `Ed25519`, Quotas & Blindagem Nativa Nuitka** (`docs/SECURITY_AND_CRYPTO.md`)
 - [ ] **Etapa 5 — Post-Mortems Reais de Produção (8 Problemas Diagnosticados e Resolvidos)** (`docs/POSTMORTEMS.md`)
 - [ ] **Etapa 6 — Changelog Oficial (`v1.0.0` → `v1.0.3`), Latência Medida & Arquitetura de Copy Remoto** (`CHANGELOG.md` &amp; `docs/BENCHMARKS_AND_ROADMAP.md`)
