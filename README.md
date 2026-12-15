@@ -134,7 +134,7 @@ Este repositório público está sendo estruturado de forma incremental para det
 - [x] **Etapa 1 — Visão Geral, Arquitetura End-to-End & Site em Produção** (`README.md`)
 - [x] **Etapa 2 — Pipeline de Tempo Real, Descoberta VCL/RTTI & Reconciliação de Ordens** ([docs/ARCHITECTURE.md](docs/ARCHITECTURE.md))
 - [x] **Etapa 3 — Modelagem de Dados (`SQLite WAL`), Trilha de Auditoria & Estado Local** ([docs/DATA_MODEL.md](docs/DATA_MODEL.md))
-- [ ] **Etapa 4 — Segurança, Assinatura `Ed25519`, Quotas & Blindagem Nativa Nuitka** (`docs/SECURITY_AND_CRYPTO.md`)
+- [x] **Etapa 4 — Segurança, Assinatura `Ed25519`, Quotas & Blindagem Nativa Nuitka** ([docs/SECURITY_AND_CRYPTO.md](docs/SECURITY_AND_CRYPTO.md))
 - [ ] **Etapa 5 — Post-Mortems Reais de Produção (8 Problemas Diagnosticados e Resolvidos)** (`docs/POSTMORTEMS.md`)
 - [ ] **Etapa 6 — Changelog Oficial (`v1.0.0` → `v1.0.3`), Latência Medida & Arquitetura de Copy Remoto** (`CHANGELOG.md` &amp; `docs/BENCHMARKS_AND_ROADMAP.md`)
 
